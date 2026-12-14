@@ -658,7 +658,7 @@ const EV=[['titan','🥚 Titan egg drop x40'],['sun','🌑 Sun thief x30'],['inv
 for(const[k,label,,m]of NEW)EV.push([k,label+' x'+m]);EV.push(['luck4','🍀 4x Luck'],['luck30','🍀 30x Luck']);
 const EVENT_GUIDE='#Events you can run\n'+EV.map(([k,n])=>[n,'Random every 90 seconds, or from the admin panel.',T[k]?'Eggs grabbed now get the '+T[k][0]+' trait.':'A room-wide boost.',T[k]?'x'+T[k][1]+' value. Stacks with other events.':'Stacks with other events.'].join('|')).join('\n');
 
-const OWNER='CHANGE_ME_BEFORE_PUBLISHING'; /* change this password */
+const OWNER='eggboss'; /* change this password */
 function startEvent(k,name,secs=60,who='Admin abuse!'){if(!isHost)return;if(k==='titan')setTimeout(()=>{for(const id in W.p)tell(id,{e:'bank',z:Math.floor(Math.random()*5),m:40})},6000);if(k==='gold')W.gold=secs;else W.ev[k]=secs;for(const id in W.p)tell(id,{text:who+' '+name+' for '+secs+' seconds'})}
 $('adm').onclick=()=>{$('admin').style.display='grid';$('adm').blur()};$('shut').onclick=()=>$('admin').style.display='none';
 const btn=(par,label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{fn();b.blur()};par.append(b);return b};
